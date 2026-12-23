@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>How long did people wait?</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#101420;color:#f1f4fa;font:clamp(17px,2.3vw,28px)/1.4 system-ui;display:grid;place-items:center;min-height:100svh}
+main {width:min(92%,960px);padding:2rem 0}
+header,nav {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,small {font-size:.65em;color:#a9bdde;letter-spacing:.04em}
+h1 {font-size:clamp(26px,4.4vw,52px);margin:.6em 0}
+section {background:#1b2437;border-radius:20px;padding:5%;min-height:9em;display:grid;align-content:center;gap:.4em}
+strong {font-size:clamp(32px,6vw,72px);color:#ffcb54;text-align:center}
+.row {display:grid;grid-template-columns:5em 1fr;align-items:center;font-size:.8em}
+i {height:.8em;background:#87cafa;border-radius:1em;transform-origin:left;animation:grow .7s ease-out}
+.row:last-child i {background:#ffce58}
+@keyframes grow {from {transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){i{animation:none}}
+p {min-height:4.3em}
+button {background:#25324c;color:inherit;border:0;border-radius:50px;padding:.7em 1.2em;font:600 16px system-ui;cursor:pointer}
+button:disabled {opacity:.5;cursor:default}
+#play {background:#ffcc52;color:#101420}
+</style>
+<main>
+<header><span id="topic"></span><span id="counter"></span></header>
+<article aria-live="polite"><h1></h1><section></section><p></p></article>
+<nav><button id="back">Previous</button><button id="play">Play narration</button><button id="next">Next</button></nav>
+<small id="status">Use the arrow keys to read at your own pace.</small>
+</main>
+<script>
+// Edit only this block. Each slide has a headline, a visual and a spoken caption.
+const topic = "SUPPORT   /   EXAMPLE DATA";
+const slides = [
+  {title:"How long did people wait?", fact:"12 minutes on average",
+   text:"The average wait was twelve minutes. So why did almost everybody get an answer much sooner?"},
+  {title:"Five tickets, sorted by wait", bars:[["2 min",2],["3 min",3],["4 min",4],["5 min",5],["46 min",46]],
+   text:"Four people heard back within five minutes. The last person waited forty-six minutes. That one long wait pulls the average up."},
+  {title:"What was typical?", fact:"4 minutes in the middle",
+   text:"The middle ticket, the median, took just four minutes. Show both the typical wait and the longest one. Otherwise, someone disappears."}
+];
+// End of story data.
+const el = selector => document.querySelector(selector);
+const synth = window.speechSynthesis;
+let index = 0, playing = false, generation = 0;
+function show() {
+  const slide = slides[index];
+  el("#topic").textContent = topic;
+  el("#counter").textContent = (index+1)+" / "+slides.length;
+  el("h1").textContent = slide.title;
+  el("p").textContent = slide.text;
+  el("#back").disabled = index === 0;
+  el("#next").disabled = index === slides.length-1;
+  const panel = el("section");
+  panel.replaceChildren();
+  if (slide.bars) {
+    const max = Math.max(1,...slide.bars.map(pair=>pair[1]));
+    for (const [label,value] of slide.bars) {
+      const row = document.createElement("div"), bar = document.createElement("i");
+      row.className = "row";
+      row.textContent = label;
+      bar.style.width = (100*value/max)+"%";
+      row.append(bar);
+      panel.append(row);
+    }
+  } else {
+    const fact = document.createElement("strong");
+    fact.textContent = slide.fact;
+    panel.append(fact);
+  }
+}
+function stop() {
+  generation++;
+  if (playing) synth.cancel();
+  playing = false;
+  el("#play").textContent = "Play narration";
+}
+function play() {
+  const voice = synth?.getVoices().find(v=>v.localService && /^en/i.test(v.lang));
+  if (!voice) {
+    stop();
+    el("#status").textContent = "No local English voice available. Try again or use Next to read.";
+    return;
+  }
+  const token = ++generation;
+  playing = true;
+  el("#play").textContent = "Stop";
+  el("#status").textContent = "Local voice · "+voice.name;
+  const line = new SpeechSynthesisUtterance(slides[index].text);
+  line.voice = voice;
+  line.rate = 0.95;
+  line.onend = () => {
+    if (token !== generation) return;
+    if (index+1 < slides.length) { index++; show(); play(); }
+    else { stop(); el("#play").textContent = "Replay"; }
+  };
+  line.onerror = () => {
+    if (token !== generation) return;
+    stop();
+    el("#status").textContent = "Narration unavailable. Use Next to read.";
+  };
+  synth.speak(line);
+}
+function move(delta) {
+  stop();
+  index = Math.max(0,Math.min(slides.length-1,index+delta));
+  show();
+}
+el("#play").onclick = () => {
+  if (playing) return stop();
+  if (el("#play").textContent === "Replay") move(-index);
+  play();
+};
+el("#next").onclick = () => move(1);
+el("#back").onclick = () => move(-1);
+document.onkeydown = e => {
+  if (e.key === "ArrowLeft") move(-1);
+  if (e.key === "ArrowRight") move(1);
+};
+show();
+</script>
+</html>

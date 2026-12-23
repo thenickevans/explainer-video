@@ -1,0 +1,36 @@
+1
+00:00:00,600 --> 00:00:03,344
+The average wait was 12 minutes.
+
+2
+00:00:03,454 --> 00:00:06,718
+So why did almost everybody get an answer much sooner?
+
+3
+00:00:07,876 --> 00:00:12,341
+Take five support tickets, sorted by response time.
+
+4
+00:00:12,451 --> 00:00:15,839
+4 people heard back within 5 minutes.
+
+5
+00:00:15,949 --> 00:00:19,838
+But the last person waited 46 minutes.
+
+6
+00:00:21,439 --> 00:00:24,542
+That one long wait pulls the average up.
+
+7
+00:00:24,652 --> 00:00:28,251
+The middle ticket, the median, took just 4 minutes.
+
+8
+00:00:28,361 --> 00:00:31,386
+Show both the typical wait and the longest one.
+
+9
+00:00:31,386 --> 00:00:33,690
+Otherwise, someone disappears.
+

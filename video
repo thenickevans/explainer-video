@@ -1,0 +1,27 @@
+#!/bin/zsh
+set -eu
+root=${0:A:h}
+if [[ $# == 0 || $1 == --help ]]; then
+  echo "Usage: ./video demo | settings | new DIR | preview DIR | render DIR | check"
+  echo "Read README.md before setup. ./video setup downloads compiled software."
+  exit 0
+fi
+if [[ $1 == check || $1 == setup ]]; then
+  missing=0
+  for tool in uv ffmpeg ffprobe pkg-config; do
+    command -v "$tool" || { echo "Missing $tool"; missing=1; }
+  done
+  pkg-config --exists cairo || { echo "Missing Cairo"; missing=1; }
+  ffmpeg -hide_banner -encoders 2>/dev/null | grep -q ' libx264 ' || { echo "Missing FFmpeg with libx264"; missing=1; }
+  if (( missing )); then
+    echo "See README.md for prerequisites. On managed Macs check with IT first."
+    exit 1
+  fi
+  [[ $1 == check ]] && exit 0
+  [[ -x $root/.venv/bin/python ]] || uv venv --python 3.12 "$root/.venv"
+  uv pip install --python "$root/.venv/bin/python" -r "$root/requirements.txt"
+  echo "Ready. The first render downloads Kokoro model and voice files."
+  exit 0
+fi
+[[ -x $root/.venv/bin/python ]] || { echo "Read README.md and run ./video setup first."; exit 1; }
+exec "$root/.venv/bin/python" "$root/cli.py" "$@"

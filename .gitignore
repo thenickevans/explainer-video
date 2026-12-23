@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.DS_Store
+demo/
+build/
+*.mp4
+*.srt
