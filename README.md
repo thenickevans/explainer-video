@@ -1,8 +1,40 @@
 # Explainer Video
 
-Turn a long AI conversation into a short, narrated explanation. Start with a question, show the evidence and finish with what to do next.
+You've read the same paragraph twice. You still can't explain what the coding agent found. Ask Claude Code or Codex to turn the conversation into a short, narrated video with animated charts and captions.
 
-[**Watch the 34-second example**](https://raw.githubusercontent.com/thenickevans/explainer-video/main/examples/waiting-time.mp4) · [Read the captions](examples/waiting-time.srt) · [Copy a prompt](PROMPTS.md)
+[**Watch how it works (2 min 37 sec)**](https://raw.githubusercontent.com/thenickevans/explainer-video/main/examples/how-it-works.mp4) · [Read the captions](examples/how-it-works.srt) · [See how this episode was made](examples/how-it-works/SCRIPT.md)
+
+## Install with Claude Code or Codex
+
+**On a work computer that restricts downloads?** [Try it without installing software](#try-it-without-installing-software). The full Mac renderer downloads compiled packages and a voice model.
+
+On a Mac, copy the entire prompt below into your coding agent. It will check your setup first and ask before downloading anything.
+
+```text
+Help me install Explainer Video on this Mac.
+Source: https://github.com/thenickevans/explainer-video
+
+Check for an existing install, Git, uv, FFmpeg with libx264,
+ffprobe, Cairo, pkg-config and Apple command line tools.
+Explain what needs downloading, including compiled packages
+and the Kokoro model. Ask before downloading or installing.
+If company policy blocks this, stop and offer the chat version.
+
+Once approved, clone the repo into the personal skills folder
+for the agent I'm using. Never overwrite an existing skill.
+Read README.md and inspect the setup script before running it.
+Run ./video check and ./video setup from the repo.
+Offer the default voice, music, pace and captions or help me
+choose my own. Run ./video demo using only the sample data.
+Verify the MP4, tell me where to open it, and show me how
+to ask for my first video. Don't upload anything.
+```
+
+Prefer the terminal? [Install manually](#make-an-mp4-on-a-mac). Already set up? [Copy a video request](PROMPTS.md).
+
+## See the sample you'll make
+
+[Watch the 34-second demo](https://raw.githubusercontent.com/thenickevans/explainer-video/main/examples/waiting-time.mp4) · [Read the captions](examples/waiting-time.srt)
 
 [![Example chart showing four short support waits and one 46-minute wait](examples/preview.png)](https://raw.githubusercontent.com/thenickevans/explainer-video/main/examples/waiting-time.mp4)
 

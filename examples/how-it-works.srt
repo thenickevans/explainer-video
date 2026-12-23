@@ -1,0 +1,208 @@
+1
+00:00:00,600 --> 00:00:03,203
+You ask Claude Code or Codex a question.
+
+2
+00:00:03,203 --> 00:00:05,718
+Why are customers waiting so long?
+
+3
+00:00:05,828 --> 00:00:10,455
+It checks the data, tests a few ideas, and writes up everything it found.
+
+4
+00:00:10,564 --> 00:00:12,442
+You scroll back to the top...
+
+5
+00:00:12,442 --> 00:00:15,643
+and realize you've read the same paragraph twice.
+
+6
+00:00:16,193 --> 00:00:19,111
+If someone asked you what happened, could you tell them?
+
+7
+00:00:20,272 --> 00:00:22,424
+That's where this skill came from.
+
+8
+00:00:22,424 --> 00:00:25,740
+One long coding session, and one more wall of text.
+
+9
+00:00:25,850 --> 00:00:27,439
+So the request changed.
+
+10
+00:00:27,439 --> 00:00:30,538
+Could you make me a video I can watch instead?
+
+11
+00:00:31,088 --> 00:00:35,954
+A dark background and soft music made it easy to watch while winding down.
+
+12
+00:00:36,064 --> 00:00:39,644
+After a little feedback, the recipe was worth saving.
+
+13
+00:00:39,644 --> 00:00:42,321
+That reusable recipe is the skill.
+
+14
+00:00:43,481 --> 00:00:44,798
+Here's how to use it.
+
+15
+00:00:44,798 --> 00:00:47,682
+Stay in the conversation where you did the work.
+
+16
+00:00:47,792 --> 00:00:49,188
+Ask for an explainer.
+
+17
+00:00:49,188 --> 00:00:52,745
+Tell it who needs the answer and what they need to decide.
+
+18
+00:00:52,856 --> 00:00:54,103
+For example...
+
+19
+00:00:54,103 --> 00:00:58,346
+Help the support team decide which tickets to investigate.
+
+20
+00:00:58,456 --> 00:01:01,777
+Now the assistant has a reason to leave things out.
+
+21
+00:01:02,936 --> 00:01:06,215
+Take the 5 fictional tickets from the sample video.
+
+22
+00:01:06,215 --> 00:01:08,651
+The average wait was 12 minutes.
+
+23
+00:01:08,762 --> 00:01:11,292
+But look at the individual waits.
+
+24
+00:01:11,292 --> 00:01:12,646
+2, 3, 4, 5…
+
+25
+00:01:12,756 --> 00:01:14,197
+and 46.
+
+26
+00:01:15,046 --> 00:01:17,165
+The middle ticket took 4 minutes.
+
+27
+00:01:17,165 --> 00:01:19,750
+One long delay pulled the average up.
+
+28
+00:01:19,859 --> 00:01:21,893
+We know which ticket to investigate.
+
+29
+00:01:21,893 --> 00:01:24,370
+We still don't know why it took so long.
+
+30
+00:01:25,530 --> 00:01:27,169
+Watch what just happened.
+
+31
+00:01:27,169 --> 00:01:30,856
+The script gave you a number, then a reason to question it.
+
+32
+00:01:30,965 --> 00:01:35,071
+The chart held back the longest wait until you were ready to see it.
+
+33
+00:01:35,182 --> 00:01:38,126
+That's the part the assistant writes for each video.
+
+34
+00:01:38,126 --> 00:01:40,509
+What to say, what to show, and when.
+
+35
+00:01:42,007 --> 00:01:46,759
+Behind the scenes, a voice model called Kokoro reads each line aloud.
+
+36
+00:01:46,870 --> 00:01:49,628
+The software records when each line starts.
+
+37
+00:01:49,628 --> 00:01:52,581
+Those times become cues for the animation.
+
+38
+00:01:52,691 --> 00:01:54,410
+Python draws the frames.
+
+39
+00:01:54,410 --> 00:01:58,269
+When the voice reaches the long wait, the gold bar grows.
+
+40
+00:01:58,379 --> 00:02:04,336
+Then FFmpeg combines the pictures, narration, and optional music into a movie.
+
+41
+00:02:05,496 --> 00:02:06,730
+There's a catch.
+
+42
+00:02:06,730 --> 00:02:10,679
+A confident voice can make a shaky conclusion sound settled.
+
+43
+00:02:10,788 --> 00:02:12,925
+Check the numbers against the source.
+
+44
+00:02:12,925 --> 00:02:15,411
+Look for the part the summary left out.
+
+45
+00:02:15,520 --> 00:02:17,417
+If the cause is unknown...
+
+46
+00:02:17,417 --> 00:02:19,445
+the video should say so.
+
+47
+00:02:21,045 --> 00:02:24,252
+The next time you're staring at a wall of text, try this.
+
+48
+00:02:24,361 --> 00:02:27,407
+Make me a short explainer about what we just learned.
+
+49
+00:02:27,519 --> 00:02:29,893
+Show me the evidence that changed the story.
+
+50
+00:02:29,893 --> 00:02:31,900
+Tell me what's still uncertain.
+
+51
+00:02:32,010 --> 00:02:34,164
+And leave me with one thing...
+
+52
+00:02:34,164 --> 00:02:35,611
+to check next.
+
